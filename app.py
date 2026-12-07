@@ -12,7 +12,11 @@ st.caption("整合全球宏觀、即時新聞情緒、三大法人籌碼、盤�
 
 # 手機友善操作區（直接放在主畫面上方，免開側邊欄）
 with st.expander("設定參數與 Gemini API Key（點此展開）", expanded=False):
-    gemini_key = st.text_input("輸入你的免費 Gemini API Key（開啟 AI 討論用）", type="password")
+    try:
+        gemini_key = st.secrets["GEMINI_API_KEY"]
+        st.success("已從雲端保險箱自動載入 Gemini API Key")
+    except Exception:
+        gemini_key = st.text_input("輸入你的免費 Gemini API Key（開啟 AI 討論用）", type="password")
     c_set1, c_set2 = st.columns(2)
     with c_set1:
         min_val_m = st.slider("最低成交金額（百萬元）", 10, 300, 50, step=10)
